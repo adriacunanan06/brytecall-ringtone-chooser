@@ -4,7 +4,7 @@
 header{background:#102943;color:white;padding:34px max(24px,calc((100% - 1100px)/2))}h1{font-size:30px;margin:8px 0}
 header p{max-width:740px;line-height:1.6;color:#d6e1ed}.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#73ddda}
 main{max-width:1148px;padding:24px;margin:auto}.note{background:white;border-left:4px solid #00a69e;padding:18px;line-height:1.55;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}article{background:white;border:1px solid #dae2ec;border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}article{background:white;border:1px solid #dae2ec;border-radius:12px;padding:20px}
 .title{display:flex;align-items:start;justify-content:space-between;gap:8px}h2{font-size:18px;line-height:1.4;margin:0}.badge{background:#ddf5f2;color:#00635f;font-size:11px;padding:5px;border-radius:4px;white-space:nowrap}
 .sub{font-size:13px;color:#687587;margin:8px 0 18px}audio{width:100%}.choices{display:flex;gap:24px;margin-top:16px}.choices label{cursor:pointer}
 footer{position:sticky;bottom:0;background:#102943;color:white;padding:18px 24px;box-shadow:0 -3px 15px #0002}
@@ -78,6 +78,4 @@ button{font:inherit;background:#54d2c7;color:#102943;border:0;border-radius:6px;
     <label><input type="radio" name="external" value="16 - Warble"> External</label></div></article></div><small>Options 01–14 are the named Poly ringtone patterns. Options 15–16 are additional custom WAV files, not built-in ringtone numbers. Unnamed sampled slots are not included because their original audio could not be identified.</small></main>
 <footer><div class="wrap"><div id="selection">Internal: not chosen
 External: not chosen</div><button id="copy">Copy my choices</button></div></footer>
-<script>
-const selected=()=>['internal','external'].map(n=>n[0].toUpperCase()+n.slice(1)+': '+(document.querySelector('input[name="'+n+'"]:checked')?.value||'not chosen')).join('
-');document.querySelectorAll('input').forEach(e=>e.addEventListener('change',()=>document.querySelector('#selection').textContent=selected()));document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()})));document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(selected());document.querySelector('#copy').textContent='Copied'}catch{const s=window.getSelection();const r=document.createRange();r.selectNodeContents(document.querySelector('#selection'));s.removeAllRanges();s.addRange(r);document.querySelector('#copy').textContent='Select and copy the choices'}});</script></html>
+<script src="player.js" defer></script></html>
